@@ -1,0 +1,29 @@
+@font-face { font-family: 'Bricolage Grotesque'; src: url('fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root { --bg: #2A0614; --card: #3D0C22; --ink: #FFFFFF; --body: #FFD6E4; --line: #5E1A3A; --flash: #FF3D7F; --spark: #FFE45C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 'Figtree', system-ui, sans-serif; }
+a { color: var(--spark); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 18px clamp(16px, 5vw, 56px); background: var(--flash); }
+.logo { height: 28px; width: auto; }
+.top nav { display: flex; gap: 22px; font-weight: 800; flex-wrap: wrap; }
+.top nav a { color: var(--bg); text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 56px); }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+h1, h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; margin: 0 0 18px; }
+h1 { font-size: clamp(38px, 6.5vw, 66px); }
+h2 { font-size: 30px; }
+p, li { color: var(--body); max-width: 68ch; }
+b { color: var(--ink); }
+ul { padding-left: 20px; display: grid; gap: 10px; }
+.hero { display: grid; grid-template-columns: 1fr 270px; gap: 48px; align-items: center; padding-top: 60px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+.phone { width: 270px; height: 480px; border-radius: 28px; border: 6px solid var(--card); background: #000; justify-self: center; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 1px solid #7A2A50; color: var(--ink); background: var(--card); }
+.btn.primary { background: var(--flash); border-color: var(--flash); color: var(--bg); }
+.shot { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 64px rgba(0, 0, 0, .4); }
+.foot { text-align: center; padding: 32px 16px; color: var(--body); font-size: 15px; border-top: 1px solid var(--line); }

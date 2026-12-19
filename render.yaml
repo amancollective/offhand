@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up Offhand in a few clicks.
+# It builds from the Dockerfile, which includes ffmpeg for joining clips.
+# Videos live on a disk, which needs one of Render's paid plans: on the free
+# plan every video would be lost on restart.
+services:
+  - type: web
+    name: offhand
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: offhand-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: OFFHAND_PASSWORD
+        generateValue: true
+      - key: OFFHAND_SECRET
+        generateValue: true
+      - key: OFFHAND_TRUST_PROXY
+        value: "1"
+      - key: OFFHAND_OPENAI_KEY
+        sync: false
+      - key: OFFHAND_FAL_KEY
+        sync: false
+      - key: OFFHAND_REPLICATE_KEY
+        sync: false

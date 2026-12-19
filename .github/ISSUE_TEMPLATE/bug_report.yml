@@ -1,0 +1,36 @@
+name: Something's broken
+description: Offhand isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Product briefs
+        - Hooks and scripts
+        - The claims check
+        - Presenters
+        - Making videos (OpenAI, fal, Replicate)
+        - Joining clips, captions and the AI label
+        - Settings and limits
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you did, which video service and model you used, and what Offhand showed. Never paste your API keys. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 and ffmpeg on Render, Docker on a VPS

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offhand studio</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <img src="../logo.svg" alt="Offhand" class="logo-big" width="190" height="40">
+    <form id="login-form" class="card">
+      <h1>Sign in</h1>
+      <p id="login-lead" class="quiet">Enter the studio password.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" hidden></p>
+      <button class="btn primary">Sign in</button>
+    </form>
+  </section>
+
+  <div id="studio" hidden>
+    <header class="top">
+      <a href="#make" class="brand"><img src="../logo.svg" alt="Offhand" width="134" height="28"></a>
+      <nav id="tabs" aria-label="Studio">
+        <a href="#make" data-tab="make">Make</a>
+        <a href="#videos" data-tab="videos">Videos <span id="making-count" class="pill" hidden></span></a>
+        <a href="#products" data-tab="products">Products</a>
+        <a href="#presenters" data-tab="presenters">Presenters</a>
+        <a href="#settings" data-tab="settings">Settings</a>
+      </nav>
+      <div class="usage" id="usage" title="Seconds of video asked for this month"><span id="usage-text"></span><span class="meter"><span id="usage-bar"></span></span></div>
+      <button id="logout" class="btn small" hidden>Sign out</button>
+    </header>
+    <p id="demo-note" class="banner" hidden>This is a demo with a made-up product. Videos here are placeholders: nothing is sent to a video service and nothing is saved. <a href="https://github.com/amancollective/offhand#install-it">Install Offhand</a> to make real ones with your own keys.</p>
+    <p id="setup-note" class="banner warn" hidden></p>
+
+    <main>
+      <!-- Make -->
+      <section id="make" class="tab">
+        <div class="intro">
+          <h1>Write ten hooks. Make the best ones.</h1>
+          <p class="quiet">Pick a product, a presenter and a model. Offhand writes a script for every angle; edit any line, then make the video.</p>
+        </div>
+        <form id="make-form" class="card controls">
+          <label>Product <select name="productId" id="make-product"></select></label>
+          <label>Presenter <select name="presenterId" id="make-presenter"></select></label>
+          <label>Model <select name="model" id="make-model"></select></label>
+          <label>Shape <select name="aspect" id="make-aspect"></select></label>
+          <label>Look <select name="style" id="make-style">
+            <option value="selfie">Selfie, handheld</option><option value="desk">Phone on a desk</option><option value="walk">Walking outside</option><option value="studio">Plain studio</option>
+          </select></label>
+          <div class="controls-end">
+            <label class="check" id="use-image-row" hidden><input type="checkbox" name="useImage"> <span>Start the first clip from the product photo</span></label>
+            <button class="btn primary" id="write">Write the scripts</button>
+          </div>
+        </form>
+        <p id="make-empty" class="card empty" hidden></p>
+        <div id="scripts" class="scripts"></div>
+      </section>
+
+      <!-- Videos -->
+      <section id="videos" class="tab" hidden>
+        <div class="intro"><h1>Videos</h1><p class="quiet" id="videos-lead"></p></div>
+        <div id="ads" class="ads"></div>
+      </section>
+
+      <!-- Products -->
+      <section id="products" class="tab" hidden>
+        <div class="intro split"><div><h1>Products</h1><p class="quiet">What you're advertising. The more specific the points, the better the scripts.</p></div><button id="new-product" class="btn primary">Add a product</button></div>
+        <div class="two">
+          <div id="product-list" class="list"></div>
+          <form id="product-form" class="card form" hidden>
+            <h2 id="product-title">New product</h2>
+            <label>Name <input name="product" required maxlength="80" placeholder="Dewdrop Serum"></label>
+            <label>What kind of thing it is <span class="hint">Used in "Before you buy another ___".</span><input name="category" maxlength="60" placeholder="face serum"></label>
+            <label>What it does <span class="hint">One sentence, starting with a verb.</span><input name="what" required maxlength="240" placeholder="keeps dry skin hydrated all day"></label>
+            <label>Who it's for <input name="audience" maxlength="120" placeholder="people with dry skin"></label>
+            <label>The problem it solves <input name="problem" maxlength="160" placeholder="your skin feels tight by lunch"></label>
+            <label>Things worth knowing <span class="hint">One per line, at least two. Facts you can back up, not promises.</span><textarea name="points" rows="4" required placeholder="It has hyaluronic acid and squalane&#10;It sinks in in under a minute"></textarea></label>
+            <label>Offer <span class="hint">Optional.</span><input name="offer" maxlength="120" placeholder="20% off your first bottle this week"></label>
+            <label>Call to action <input name="cta" maxlength="100" placeholder="Tap the link to try it"></label>
+            <label>Product page <span class="hint">Optional, for your own reference.</span><input name="url" type="url" maxlength="300" placeholder="https://"></label>
+            <label>Language the presenter speaks <input name="language" maxlength="30" placeholder="English"></label>
+            <p id="product-error" class="error" hidden></p>
+            <div class="row">
+              <button class="btn primary">Save</button>
+              <button type="button" id="product-cancel" class="btn">Cancel</button>
+              <button type="button" id="product-delete" class="btn danger" hidden>Delete</button>
+            </div>
+            <div id="photo-box" class="photo" hidden>
+              <h3>Product photo</h3>
+              <p class="hint">Optional. Some models can start a clip from it. PNG, JPG or WebP, up to 10 MB.</p>
+              <img id="photo-img" alt="The product photo" hidden>
+              <div class="row"><label class="btn small file">Choose a photo<input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" hidden></label><button type="button" id="photo-remove" class="btn small danger" hidden>Remove</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Presenters -->
+      <section id="presenters" class="tab" hidden>
+        <div class="intro split"><div><h1>Presenters</h1><p class="quiet">Invented people who talk about your product. Describe how they look and sound, never a real person or a celebrity.</p></div><button id="new-presenter" class="btn primary">Add a presenter</button></div>
+        <div class="two">
+          <div id="presenter-list" class="list"></div>
+          <form id="presenter-form" class="card form" hidden>
+            <h2 id="presenter-title">New presenter</h2>
+            <label>Name <span class="hint">Just for you, to tell them apart.</span><input name="name" required maxlength="40"></label>
+            <label>How they look <textarea name="description" rows="3" required maxlength="400" placeholder="A man in his forties with grey hair and glasses, denim shirt, relaxed"></textarea></label>
+            <label>How they sound <input name="voice" maxlength="80" placeholder="calm, conversational"></label>
+            <label>Where they are <input name="setting" maxlength="160" placeholder="a sunny living room"></label>
+            <p id="presenter-warn" class="warnline" hidden></p>
+            <p id="presenter-error" class="error" hidden></p>
+            <div class="row">
+              <button class="btn primary">Save</button>
+              <button type="button" id="presenter-cancel" class="btn">Cancel</button>
+              <button type="button" id="presenter-delete" class="btn danger" hidden>Delete</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="tab" hidden>
+        <div class="intro"><h1>Settings</h1><p class="quiet">Your keys stay on this server. Offhand never shows them again once saved.</p></div>
+        <form id="settings-form" class="settings">
+          <div class="card">
+            <h2>Video services</h2>
+            <p class="hint">Add a key for each service you use. You pay the service directly for every clip.</p>
+            <div id="keys" class="keys"></div>
+          </div>
+          <div class="card">
+            <h2>Models</h2>
+            <p class="hint">The models you can pick when you make a video. For fal and Replicate, copy the model's name from its page. Cost per second is your own number from the service's pricing page, used only to show an estimate.</p>
+            <div id="models" class="models"></div>
+            <button type="button" id="add-model" class="btn small">Add a model</button>
+          </div>
+          <div class="card">
+            <h2>Limits and label</h2>
+            <label>Monthly limit, in seconds of video <span class="hint">Offhand won't start anything past this. Every clip you start counts, including ones that fail.</span><input name="monthlyLimitSeconds" type="number" min="0" max="100000" step="1"></label>
+            <label>Label on joined videos <input name="labelText" maxlength="40"></label>
+          </div>
+          <p id="settings-error" class="error" hidden></p>
+          <div><button class="btn primary">Save settings</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
